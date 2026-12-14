@@ -1,3 +1,4 @@
+
 import { useState } from 'react'
 import { supabase } from '../lib/supabase'
 import { translateAuthError } from '../lib/authErrors'
@@ -28,16 +29,18 @@ export default function RegisterPage({ onSwitch }) {
       password,
       confirmPassword,
     })
+
     setErrors(nextErrors)
+
     if (Object.keys(nextErrors).length > 0) return
 
     setSubmitting(true)
+
     const { data, error } = await supabase.auth.signUp({
       email: email.trim(),
       password,
       options: {
         emailRedirectTo: window.location.origin,
-        // Trigger profil membaca metadata ini. Role tidak dikirim dari formulir.
         data: {
           full_name: fullName.trim(),
           nama_lengkap: fullName.trim(),
@@ -46,6 +49,7 @@ export default function RegisterPage({ onSwitch }) {
         },
       },
     })
+
     setSubmitting(false)
 
     if (error) {
@@ -53,7 +57,11 @@ export default function RegisterPage({ onSwitch }) {
       return
     }
 
-    if (data.user && Array.isArray(data.user.identities) && data.user.identities.length === 0) {
+    if (
+      data.user &&
+      Array.isArray(data.user.identities) &&
+      data.user.identities.length === 0
+    ) {
       setFormError('Email ini sudah terdaftar. Silakan masuk.')
       return
     }
@@ -61,8 +69,9 @@ export default function RegisterPage({ onSwitch }) {
     setSuccess(
       data.session
         ? 'Pendaftaran berhasil. Akun pelanggan Anda sudah dapat digunakan.'
-        : 'Pendaftaran berhasil. Periksa email Anda dan klik tautan konfirmasi sebelum masuk.',
+        : 'Pendaftaran berhasil. Periksa email Anda dan klik tautan konfirmasi sebelum masuk.'
     )
+
     setPassword('')
     setConfirmPassword('')
   }
@@ -70,11 +79,20 @@ export default function RegisterPage({ onSwitch }) {
   return (
     <AuthLayout
       title="Daftar pelanggan"
-      subtitle="Akun ini khusus pelanggan. Pengelola usaha tidak mendaftar dari halaman ini."
+      subtitle="Buat akun Narra Tailor untuk memesan layanan jahit dan mengelola informasi ukuranmu."
     >
       <form className="auth-form" onSubmit={handleSubmit} noValidate>
-        {formError ? <p className="form-alert" role="alert">{formError}</p> : null}
-        {success ? <p className="form-success" role="status">{success}</p> : null}
+        {formError && (
+          <p className="form-alert" role="alert">
+            {formError}
+          </p>
+        )}
+
+        {success && (
+          <p className="form-success" role="status">
+            {success}
+          </p>
+        )}
 
         <div className="field">
           <label htmlFor="fullName">Nama lengkap</label>
@@ -88,7 +106,11 @@ export default function RegisterPage({ onSwitch }) {
             aria-invalid={Boolean(errors.fullName)}
             aria-describedby={errors.fullName ? 'fullName-error' : undefined}
           />
-          {errors.fullName ? <p className="field-error" id="fullName-error">{errors.fullName}</p> : null}
+          {errors.fullName && (
+            <p className="field-error" id="fullName-error">
+              {errors.fullName}
+            </p>
+          )}
         </div>
 
         <div className="field">
@@ -105,7 +127,11 @@ export default function RegisterPage({ onSwitch }) {
             aria-invalid={Boolean(errors.phone)}
             aria-describedby={errors.phone ? 'phone-error' : undefined}
           />
-          {errors.phone ? <p className="field-error" id="phone-error">{errors.phone}</p> : null}
+          {errors.phone && (
+            <p className="field-error" id="phone-error">
+              {errors.phone}
+            </p>
+          )}
         </div>
 
         <div className="field">
@@ -121,7 +147,11 @@ export default function RegisterPage({ onSwitch }) {
             aria-invalid={Boolean(errors.email)}
             aria-describedby={errors.email ? 'email-error' : undefined}
           />
-          {errors.email ? <p className="field-error" id="email-error">{errors.email}</p> : null}
+          {errors.email && (
+            <p className="field-error" id="email-error">
+              {errors.email}
+            </p>
+          )}
         </div>
 
         <PasswordField
@@ -142,14 +172,22 @@ export default function RegisterPage({ onSwitch }) {
           error={errors.confirmPassword}
         />
 
-        <button className="primary-button" type="submit" disabled={submitting}>
+        <button
+          className="primary-button"
+          type="submit"
+          disabled={submitting}
+        >
           {submitting ? 'Mendaftarkan...' : 'Daftar'}
         </button>
       </form>
 
       <p className="switch-text">
         Sudah punya akun?{' '}
-        <button type="button" className="link-button" onClick={onSwitch}>
+        <button
+          type="button"
+          className="link-button"
+          onClick={onSwitch}
+        >
           Masuk
         </button>
       </p>

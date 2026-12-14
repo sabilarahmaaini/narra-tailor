@@ -1,15 +1,11 @@
-
-import { useState } from 'react'
 import { AuthProvider } from './context/AuthContext'
 import { useAuth } from './hooks/useAuth'
+import { supabase } from './lib/supabase'
 import LoginPage from './pages/LoginPage'
-import RegisterPage from './pages/RegisterPage'
 import AdminDashboard from './pages/AdminDashboard'
-import CustomerDashboard from './pages/CustomerDashboard'
 
 function AppContent() {
   const { session, loading, profile, profileLoading } = useAuth()
-  const [page, setPage] = useState('login')
 
   if (loading || (session && profileLoading)) {
     return (
@@ -24,6 +20,9 @@ function AppContent() {
       return (
         <main className="loading-screen">
           <p>Data profil belum ditemukan. Silakan hubungi admin.</p>
+          <button onClick={() => supabase.auth.signOut()}>
+            Keluar
+          </button>
         </main>
       )
     }
@@ -32,14 +31,17 @@ function AppContent() {
       return <AdminDashboard />
     }
 
-    return <CustomerDashboard />
+    return (
+      <main className="loading-screen">
+        <p>Akses hanya tersedia untuk admin.</p>
+        <button onClick={() => supabase.auth.signOut()}>
+          Keluar
+        </button>
+      </main>
+    )
   }
 
-  if (page === 'register') {
-    return <RegisterPage onSwitch={() => setPage('login')} />
-  }
-
-  return <LoginPage onSwitch={() => setPage('register')} />
+  return <LoginPage />
 }
 
 export default function App() {
