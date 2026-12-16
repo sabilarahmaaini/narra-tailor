@@ -1149,3 +1149,152 @@
   background: #e5efdc;
   color: #526b43;
 }
+/* SIDEBAR TOGGLE */
+.admin-sidebar {
+  transition: transform .3s ease;
+}
+
+.admin-layout.sidebar-closed .admin-sidebar {
+  transform: translateX(-100%);
+}
+
+.admin-layout.sidebar-open .admin-sidebar {
+  transform: translateX(0);
+}
+
+.admin-main {
+  transition: margin-left .3s ease;
+}
+
+.admin-layout.sidebar-closed .admin-main {
+  margin-left: 0;
+}
+
+/* HEADER DAN TOMBOL HAMBURGER */
+.admin-mobile-header {
+  min-height: 65px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 25px;
+  border-bottom: 1px solid #dce5d4;
+  background: #e9f5db;
+  
+}
+
+.admin-menu-toggle {
+  width: 39px;
+  height: 39px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #d1dfc5;
+  border-radius: 9px;
+  background: #fffefa;
+  color: #526b43;
+  font-size: 21px;
+  cursor: pointer;
+}
+
+.admin-menu-toggle:hover {
+  background: #dce9ce;
+}
+
+.admin-mobile-brand {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #405438;
+  font-family: 'Playfair Display', serif;
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.admin-mobile-brand img {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+}
+
+.admin-sidebar-overlay {
+  display: none;
+}
+
+/* TAMPILAN HP */
+@media (max-width: 700px) {
+  .admin-sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 100;
+    width: min(280px, 82vw);
+    height: 100dvh;
+    min-height: 100dvh;
+    overflow-y: auto;
+    transform: translateX(-100%);
+    box-shadow: 8px 0 30px rgba(40, 55, 35, .15);
+  }
+
+  .admin-layout.sidebar-open .admin-sidebar {
+    transform: translateX(0);
+  }
+
+  .admin-layout.sidebar-closed .admin-sidebar {
+    transform: translateX(-100%);
+  }
+
+  .admin-main {
+    width: 100%;
+    margin-left: 0;
+  }
+
+  .admin-layout.sidebar-closed .admin-main,
+  .admin-layout.sidebar-open .admin-main {
+    margin-left: 0;
+  }
+
+  .admin-sidebar-overlay {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 99;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    background: rgba(25, 35, 22, .4);
+  }
+
+  .admin-mobile-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    padding: 10px 15px;
+  }
+}
+
+@media (min-width: 701px) {
+  .admin-mobile-header {
+    display: flex;
+  }
+
+  .admin-sidebar-overlay {
+    display: none !important;
+  }
+}
+@media (max-width: 700px) {
+  .admin-nav {
+    flex-direction: column;
+    overflow: visible;
+  }
+
+  .admin-nav-item {
+    width: 100%;
+    min-width: 0;
+    min-height: 45px;
+    font-size: 12px;
+  }
+
+  .admin-nav-icon {
+    font-size: 17px;
+  }
+}

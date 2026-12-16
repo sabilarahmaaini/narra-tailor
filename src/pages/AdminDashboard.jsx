@@ -25,6 +25,9 @@ export default function AdminDashboard() {
   const { profile, user } = useAuth()
 
   const [activeMenu, setActiveMenu] = useState('overview')
+  const [sidebarOpen, setSidebarOpen] = useState(
+  () => window.innerWidth > 700
+)
 
   const [stats, setStats] = useState({
     customers: 0,
@@ -550,7 +553,7 @@ export default function AdminDashboard() {
 )
 
   return (
-    <main className="admin-layout">
+   <main className={`admin-layout ${sidebarOpen ? 'sidebar-open' : 'sidebar-closed'}`}>
 
       <aside className="admin-sidebar">
         <div className="admin-brand">
@@ -573,7 +576,13 @@ export default function AdminDashboard() {
               className={`admin-nav-item ${
                 activeMenu === menu.id ? 'active' : ''
               }`}
-              onClick={() => setActiveMenu(menu.id)}
+            onClick={() => {
+  setActiveMenu(menu.id)
+
+  if (window.innerWidth <= 700) {
+    setSidebarOpen(false)
+  }
+}}
             >
               <span className="admin-nav-icon">{menu.icon}</span>
               <span>{menu.label}</span>
@@ -599,7 +608,31 @@ export default function AdminDashboard() {
         </div>
       </aside>
 
+      {sidebarOpen && (
+        <button
+          type="button"
+          className="admin-sidebar-overlay"
+          aria-label="Tutup sidebar"
+          onClick={() => setSidebarOpen(false)}
+        />
+      )}
+
       <section className="admin-main">
+        <header className="admin-mobile-header">
+  <button
+    type="button"
+    className="admin-menu-toggle"
+    onClick={() => setSidebarOpen(!sidebarOpen)}
+    aria-label={sidebarOpen ? 'Tutup sidebar' : 'Buka sidebar'}
+  >
+    {sidebarOpen ? '×' : '☰'}
+  </button>
+
+  <div className="admin-mobile-brand">
+    <img src={narraLogo} alt="Logo Narra Tailor" />
+    <span>Narra Tailor</span>
+  </div>
+</header>
 
         {/* HALAMAN RINGKASAN */}
         {activeMenu === 'overview' && (
