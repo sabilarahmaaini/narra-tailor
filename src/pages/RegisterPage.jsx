@@ -67,10 +67,10 @@ export default function RegisterPage({ onSwitch }) {
     }
 
     setSuccess(
-      data.session
-        ? 'Pendaftaran berhasil. Akun pelanggan Anda sudah dapat digunakan.'
-        : 'Pendaftaran berhasil. Periksa email Anda dan klik tautan konfirmasi sebelum masuk.'
-    )
+  data.session
+    ? 'Pendaftaran berhasil. Akun admin Anda sudah dapat digunakan.'
+    : 'Pendaftaran berhasil. Periksa email Anda dan klik tautan konfirmasi untuk mengaktifkan akun admin.'
+)
 
     setPassword('')
     setConfirmPassword('')
@@ -78,9 +78,9 @@ export default function RegisterPage({ onSwitch }) {
 
   return (
     <AuthLayout
-      title="Daftar pelanggan"
-      subtitle="Buat akun Narra Tailor untuk memesan layanan jahit dan mengelola informasi ukuranmu."
-    >
+  title="Daftar Admin"
+  subtitle="Buat akun admin Narra Tailor untuk mengelola data pelanggan dan informasi ukuran."
+  >
       <form className="auth-form" onSubmit={handleSubmit} noValidate>
         {formError && (
           <p className="form-alert" role="alert">
@@ -181,16 +181,15 @@ export default function RegisterPage({ onSwitch }) {
         </button>
       </form>
 
-      <p className="switch-text">
-        Sudah punya akun?{' '}
-        <button
-          type="button"
-          className="link-button"
-          onClick={onSwitch}
-        >
-          Masuk
-        </button>
-      </p>
+     <div className="auth-register-link">
+  <span>Sudah punya akun?</span>
+  <button
+    type="button"
+    onClick={onSwitch}
+  >
+    Masuk
+  </button>
+</div>
     </AuthLayout>
   )
 }
