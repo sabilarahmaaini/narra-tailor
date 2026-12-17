@@ -555,17 +555,31 @@ export default function AdminDashboard() {
    <main className={`admin-layout ${sidebarOpen ? 'sidebar-open' : 'sidebar-closed'}`}>
 
       <aside className="admin-sidebar">
-        <div className="admin-brand">
-          <div className="admin-brand-icon">
-            <img src={narraLogo} alt="Logo Narra Tailor" />
-          </div>
+     <div className="admin-brand">
+  <button
+    type="button"
+    className="admin-brand-toggle"
+    onClick={() => setSidebarOpen(prev => !prev)}
+    aria-label={sidebarOpen ? 'Tutup sidebar' : 'Buka sidebar'}
+    aria-expanded={sidebarOpen}
+  >
+    <span className="admin-brand-icon">
+      <img
+        src={narraLogo}
+        alt="Logo Narra Tailor"
+        className="admin-brand-logo-img"
+      />
+      <span className="admin-brand-hamburger-icon" aria-hidden="true">
+        ☰
+      </span>
+    </span>
 
-          <div>
-            <h2>Narra Tailor</h2>
-            <p>ADMIN WORKSPACE</p>
-          </div>
-        </div>
-
+    <div>
+      <h2>Narra Tailor</h2>
+      <p>ADMIN WORKSPACE</p>
+    </div>
+  </button>
+</div>
         <div className="admin-menu-label">WORKSPACE</div>
 
         <nav className="admin-nav">
@@ -617,23 +631,14 @@ export default function AdminDashboard() {
       )}
 
       <section className="admin-main">
-       <header className="admin-mobile-header">
-  <button
-    type="button"
-    className="admin-menu-toggle"
-    onClick={() => setSidebarOpen(!sidebarOpen)}
-    aria-label={sidebarOpen ? 'Tutup sidebar' : 'Buka sidebar'}
-    aria-expanded={sidebarOpen}
-  >
-    <span className="admin-toggle-logo-box">
-      <img src={narraLogo} alt="Logo Narra Tailor" />
-    </span>
-    <span className="admin-toggle-brand-text">Narra Tailor</span>
-    <span className="admin-menu-toggle-symbol" aria-hidden="true">
-      {sidebarOpen ? '×' : '☰'}
-    </span>
-  </button>
-</header>
+       <button
+  type="button"
+  className="admin-floating-toggle"
+  onClick={() => setSidebarOpen(true)}
+  aria-label="Buka sidebar"
+>
+  ☰
+</button>
 
         {/* HALAMAN RINGKASAN */}
         {activeMenu === 'overview' && (
