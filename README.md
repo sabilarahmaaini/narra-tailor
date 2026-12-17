@@ -29,7 +29,7 @@ Data Ukuran:
 https://narra-tailor-git-main-sabilarahmaaini.vercel.app/
 
 ## Video Demo
-
+https://youtu.be/NEzqjjTkcZg
 
 ## Link Edusoft Portfolio
 
