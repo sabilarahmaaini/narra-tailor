@@ -33,4 +33,4 @@ https://youtu.be/NEzqjjTkcZg
 
 ## Link Edusoft Portfolio
 
-Link Project Edusoft: 
+Link Project Edusoft: https://buktikarya.id/contributors/salsabila-rahma-aini
