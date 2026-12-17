@@ -156,7 +156,7 @@
 }
 
 .admin-sidebar-bottom {
-  margin-top: 35px;
+  margin-top:auto;
   padding-top: 17px;
   border-top: 1px solid rgba(113, 131, 85, .16);
 }
