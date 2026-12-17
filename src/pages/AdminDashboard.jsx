@@ -1,4 +1,3 @@
-
 import { useEffect, useState } from 'react'
 import { useAuth } from '../hooks/useAuth'
 import { supabase } from '../lib/supabase'
@@ -618,20 +617,22 @@ export default function AdminDashboard() {
       )}
 
       <section className="admin-main">
-        <header className="admin-mobile-header">
+       <header className="admin-mobile-header">
   <button
     type="button"
     className="admin-menu-toggle"
     onClick={() => setSidebarOpen(!sidebarOpen)}
     aria-label={sidebarOpen ? 'Tutup sidebar' : 'Buka sidebar'}
+    aria-expanded={sidebarOpen}
   >
-    {sidebarOpen ? '×' : '☰'}
+    <span className="admin-toggle-logo-box">
+      <img src={narraLogo} alt="Logo Narra Tailor" />
+    </span>
+    <span className="admin-toggle-brand-text">Narra Tailor</span>
+    <span className="admin-menu-toggle-symbol" aria-hidden="true">
+      {sidebarOpen ? '×' : '☰'}
+    </span>
   </button>
-
-  <div className="admin-mobile-brand">
-    <img src={narraLogo} alt="Logo Narra Tailor" />
-    <span>Narra Tailor</span>
-  </div>
 </header>
 
         {/* HALAMAN RINGKASAN */}
@@ -1097,7 +1098,7 @@ export default function AdminDashboard() {
                       ...measurementForm,
                       notes: e.target.value,
                     })}
-                    placeholder="Tambahkan catatan jika diperlukan..."
+                    placeholder="Catatan tambahan jika diperlukan..."
                   />
 
                   <div className="admin-form-actions">
@@ -1124,12 +1125,6 @@ export default function AdminDashboard() {
                 </form>
               )}
 
-              {measurementError && (
-                <div className="admin-error">
-                  Gagal memuat data ukuran: {measurementError}
-                </div>
-              )}
-
               <div className="admin-search-wrapper">
                 <span>⌕</span>
                 <input
@@ -1139,6 +1134,12 @@ export default function AdminDashboard() {
                   onChange={e => setMeasurementSearch(e.target.value)}
                 />
               </div>
+
+              {measurementError && (
+                <div className="admin-error">
+                  Gagal memuat data ukuran: {measurementError}
+                </div>
+              )}
 
               <div className="admin-table-scroll">
                 <table className="admin-table">
@@ -1151,8 +1152,7 @@ export default function AdminDashboard() {
                       <th>Pinggul</th>
                       <th>Bahu</th>
                       <th>Lengan</th>
-                      <th>Panjang baju</th>
-                      <th>Catatan</th>
+                      <th>Panjang</th>
                       <th>Aksi</th>
                     </tr>
                   </thead>
@@ -1160,33 +1160,31 @@ export default function AdminDashboard() {
                   <tbody>
                     {loadingMeasurements ? (
                       <tr>
-                        <td colSpan="10" className="admin-table-empty">
+                        <td colSpan="9" className="admin-table-empty">
                           Memuat data ukuran...
                         </td>
                       </tr>
                     ) : filteredMeasurements.length === 0 ? (
                       <tr>
-                        <td colSpan="10" className="admin-table-empty">
-                          Belum ada data ukuran pelanggan.
+                        <td colSpan="9" className="admin-table-empty">
+                          {measurementSearch
+                            ? 'Data ukuran tidak ditemukan.'
+                            : 'Belum ada data ukuran tersimpan.'}
                         </td>
                       </tr>
                     ) : (
                       filteredMeasurements.map((item, index) => (
                         <tr key={item.id}>
                           <td>{String(index + 1).padStart(2, '0')}</td>
-
                           <td className="admin-customer-cell">
                             {item.customerName}
                           </td>
-
                           <td>{item.chest ?? '-'} cm</td>
                           <td>{item.waist ?? '-'} cm</td>
                           <td>{item.hips ?? '-'} cm</td>
                           <td>{item.shoulder ?? '-'} cm</td>
                           <td>{item.sleeve_length ?? '-'} cm</td>
                           <td>{item.garment_length ?? '-'} cm</td>
-                          <td>{item.notes || '-'}</td>
-
                           <td>
                             <div className="admin-measurement-actions">
                               <button
