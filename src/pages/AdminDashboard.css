@@ -1183,16 +1183,25 @@
 }
 
 .admin-menu-toggle {
+  appearance: none;
+  -webkit-appearance: none;
   width: 39px;
   height: 39px;
+  min-width: 39px;
   display: grid;
   place-items: center;
+  padding: 0;
   border: 1px solid #d1dfc5;
   border-radius: 9px;
   background: #fffefa;
   color: #526b43;
+  font-family: Arial, sans-serif;
   font-size: 21px;
+  font-weight: 400;
+  line-height: 1;
   cursor: pointer;
+  box-shadow: none;
+  transition: background .2s ease;
 }
 
 .admin-menu-toggle:hover {
